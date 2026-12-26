@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center"
+    android:background="@color/bg" android:padding="24dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="🔒" android:textSize="46sp" android:layout_marginBottom="6dp"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/enter_pin" android:textColor="@color/text"
+        android:textSize="22sp" android:fontFamily="sans-serif-medium"/>
+    <TextView android:id="@+id/dots" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="– – – –" android:textColor="@color/accent2" android:textSize="34sp"
+        android:letterSpacing="0.2" android:layout_marginTop="14dp" android:minHeight="48dp"/>
+    <TextView android:id="@+id/lockMsg" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="@color/danger" android:textSize="14sp" android:layout_marginBottom="8dp"/>
+
+    <GridLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:columnCount="3" android:layout_marginTop="10dp">
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/k1" style="@style/Key" android:text="1"/>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/k2" style="@style/Key" android:text="2"/>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/k3" style="@style/Key" android:text="3"/>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/k4" style="@style/Key" android:text="4"/>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/k5" style="@style/Key" android:text="5"/>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/k6" style="@style/Key" android:text="6"/>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/k7" style="@style/Key" android:text="7"/>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/k8" style="@style/Key" android:text="8"/>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/k9" style="@style/Key" android:text="9"/>
+        <Space style="@style/Key"/>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/k0" style="@style/Key" android:text="0"/>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/kDel" style="@style/Key" android:text="⌫" android:textSize="22sp"/>
+    </GridLayout>
+</LinearLayout>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Ghost Log</string>
+    <string name="service_label">Ghost Log message capture</string>
+    <string name="wrong_pin">Wrong PIN, try again</string>
+    <string name="enter_pin">Enter PIN</string>
+    <string name="access_title">Turn on Notification Access</string>
+    <string name="access_body">Ghost Log needs Notification Access so it can keep a copy of messages before they are deleted or unsent. It only reads messages you receive, keeps them on this phone, and shows no notifications of its own.</string>
+    <string name="grant">Open settings</string>
+    <string name="deleted_only">Deleted / unsent only</string>
+    <string name="empty">Nothing logged yet.\nReceive a message in WhatsApp, Instagram, Telegram, SMS, etc. and it will appear here.</string>
+    <string name="badge">deleted?</string>
+</resources>
