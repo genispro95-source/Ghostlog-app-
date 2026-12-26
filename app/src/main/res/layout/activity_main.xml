@@ -1,40 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:background="@color/bg">
 
-    <!-- top bar -->
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:gravity="center_vertical"
-        android:padding="16dp">
+        android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
         <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:text="👻  Ghost Log" android:textColor="@color/text" android:textSize="24sp"
             android:fontFamily="sans-serif-medium"/>
-        <ToggleButton android:id="@+id/toggleDeleted" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:textOn="Deleted only"
-            android:textOff="All" android:textColor="@color/text" android:minWidth="0dp"
-            android:background="@drawable/badge_bg" android:paddingHorizontal="12dp"/>
         <ImageButton android:id="@+id/btnMenu" android:layout_width="44dp" android:layout_height="44dp"
-            android:layout_marginStart="8dp" android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_more" android:contentDescription="Menu"
-            app:tint="@color/text" xmlns:app="http://schemas.android.com/apk/res-auto"/>
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_more" android:contentDescription="Menu" app:tint="@color/text"/>
     </LinearLayout>
 
-    <!-- access prompt -->
+    <!-- filter row -->
+    <LinearLayout android:id="@+id/filterRow" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="12dp" android:paddingBottom="6dp">
+        <Button android:id="@+id/fAll" style="@style/Filter" android:text="All"/>
+        <Button android:id="@+id/fOut" style="@style/Filter" android:text="I sent"/>
+        <Button android:id="@+id/fIn" style="@style/Filter" android:text="I received"/>
+    </LinearLayout>
+
+    <!-- notification access prompt -->
     <LinearLayout android:id="@+id/accessCard" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:orientation="vertical"
-        android:background="@drawable/card_bg" android:padding="18dp"
-        android:layout_marginHorizontal="12dp" android:layout_marginBottom="8dp" android:visibility="gone">
+        android:background="@drawable/card_bg" android:padding="16dp"
+        android:layout_marginHorizontal="12dp" android:layout_marginBottom="6dp" android:visibility="gone">
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/access_title" android:textColor="@color/accent2"
-            android:textSize="18sp" android:fontFamily="sans-serif-medium"/>
+            android:text="@string/access_title" android:textColor="@color/accent2" android:textSize="17sp" android:fontFamily="sans-serif-medium"/>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/access_body" android:textColor="@color/sub"
-            android:textSize="14sp" android:layout_marginTop="6dp"/>
-        <Button android:id="@+id/btnAccess" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:text="@string/grant"
-            android:backgroundTint="@color/accent" android:textColor="@color/text"
-            android:layout_marginTop="10dp"/>
+            android:text="@string/access_body" android:textColor="@color/sub" android:textSize="13sp" android:layout_marginTop="4dp"/>
+        <Button android:id="@+id/btnAccess" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/grant" android:backgroundTint="@color/accent" android:textColor="@color/text" android:layout_marginTop="8dp"/>
+    </LinearLayout>
+
+    <!-- accessibility prompt -->
+    <LinearLayout android:id="@+id/accCard" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical"
+        android:background="@drawable/card_bg" android:padding="16dp"
+        android:layout_marginHorizontal="12dp" android:layout_marginBottom="6dp" android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/acc_title" android:textColor="@color/accent2" android:textSize="17sp" android:fontFamily="sans-serif-medium"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/acc_body" android:textColor="@color/sub" android:textSize="13sp" android:layout_marginTop="4dp"/>
+        <Button android:id="@+id/btnAcc" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/acc_grant" android:backgroundTint="@color/accent" android:textColor="@color/text" android:layout_marginTop="8dp"/>
     </LinearLayout>
 
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">

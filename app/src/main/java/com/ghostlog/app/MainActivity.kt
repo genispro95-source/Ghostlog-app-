@@ -12,6 +12,7 @@ import android.view.WindowManager
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
@@ -19,7 +20,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var db: Db
     private lateinit var adapter: Adapter
-    private var deletedOnly = false
+    private var filter = "all"
 
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)
@@ -34,27 +35,42 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnAccess).setOnClickListener {
             startActivity(Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"))
         }
-        findViewById<ToggleButton>(R.id.toggleDeleted).setOnCheckedChangeListener { _, b -> deletedOnly = b; refresh() }
+        findViewById<Button>(R.id.btnAcc).setOnClickListener {
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        }
+        findViewById<Button>(R.id.fAll).setOnClickListener { filter = "all"; paint(); refresh() }
+        findViewById<Button>(R.id.fOut).setOnClickListener { filter = "out"; paint(); refresh() }
+        findViewById<Button>(R.id.fIn).setOnClickListener { filter = "in"; paint(); refresh() }
         findViewById<ImageButton>(R.id.btnMenu).setOnClickListener { v -> menu(v) }
+        paint()
     }
 
     override fun onResume() {
         super.onResume()
-        findViewById<View>(R.id.accessCard).visibility = if (hasAccess()) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.accessCard).visibility = if (hasNotifAccess()) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.accCard).visibility = if (hasAccAccess()) View.GONE else View.VISIBLE
         refresh()
     }
 
-    private fun refresh() {
-        adapter.items = db.recent(500, deletedOnly)
-        adapter.notifyDataSetChanged()
-        findViewById<TextView>(R.id.empty).visibility =
-            if (adapter.items.isEmpty()) View.VISIBLE else View.GONE
+    private fun paint() {
+        val on = ContextCompat.getColor(this, R.color.accent)
+        val off = ContextCompat.getColor(this, R.color.card2)
+        for (t in listOf("all" to R.id.fAll, "out" to R.id.fOut, "in" to R.id.fIn))
+            findViewById<Button>(t.second).backgroundTintList =
+                android.content.res.ColorStateList.valueOf(if (filter == t.first) on else off)
     }
 
-    private fun hasAccess(): Boolean {
-        val flat = Settings.Secure.getString(contentResolver, "enabled_notification_listeners") ?: ""
-        return flat.contains(packageName)
+    private fun refresh() {
+        adapter.items = db.recent(filter)
+        adapter.notifyDataSetChanged()
+        findViewById<TextView>(R.id.empty).visibility = if (adapter.items.isEmpty()) View.VISIBLE else View.GONE
     }
+
+    private fun hasNotifAccess(): Boolean =
+        (Settings.Secure.getString(contentResolver, "enabled_notification_listeners") ?: "").contains(packageName)
+
+    private fun hasAccAccess(): Boolean =
+        (Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: "").contains(packageName)
 
     private fun menu(anchor: View) {
         val pm = PopupMenu(this, anchor)
@@ -98,8 +114,12 @@ class MainActivity : AppCompatActivity() {
         override fun getItemCount() = items.size
         override fun onBindViewHolder(h: VH, i: Int) {
             val e = items[i]
-            h.app.text = e.app
-            h.chat.text = if (e.chat.isEmpty()) "(unknown chat)" else e.chat
+            val arrow = if (e.dir == "out") "↗ You" else "↘ " + e.app
+            h.app.text = arrow
+            h.app.setTextColor(ContextCompat.getColor(this@MainActivity,
+                if (e.dir == "out") R.color.good else R.color.accent2))
+            h.chat.text = (if (e.chat.isEmpty()) "(unknown chat)" else e.chat) +
+                (if (e.dir == "out") "  ·  " + e.app else "")
             h.time.text = DateUtils.getRelativeTimeSpanString(e.postedAt)
             h.content.text = e.content
             h.badge.visibility = if (e.quick) View.VISIBLE else View.GONE

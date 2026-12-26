@@ -53,7 +53,7 @@ class LoggerService : NotificationListenerService() {
         // Ignore the "you have N new messages" summary lines
         if (text.matches(Regex("""\d+\s+(new\s+)?messages?""", RegexOption.IGNORE_CASE))) return
 
-        db.insert(sbn.key ?: "$pkg:${sbn.id}", pkg, appLabel(pkg), chat, text, sbn.postTime)
+        db.insert("in", sbn.key ?: "$pkg:${sbn.id}", pkg, appLabel(pkg), chat, text, sbn.postTime)
     }
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {

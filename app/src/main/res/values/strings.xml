@@ -7,6 +7,11 @@
     <string name="access_body">Ghost Log needs Notification Access so it can keep a copy of messages before they are deleted or unsent. It only reads messages you receive, keeps them on this phone, and shows no notifications of its own.</string>
     <string name="grant">Open settings</string>
     <string name="deleted_only">Deleted / unsent only</string>
-    <string name="empty">Nothing logged yet.\nReceive a message in WhatsApp, Instagram, Telegram, SMS, etc. and it will appear here.</string>
+    <string name="empty">Nothing logged yet.\nSend or receive a message in WhatsApp, Instagram or SMS and it will appear here.</string>
     <string name="badge">deleted?</string>
+    <string name="acc_label">Ghost Log message capture</string>
+    <string name="acc_desc">Lets Ghost Log keep the messages you type and send in your chat apps, so you can see them again even after you unsend or delete them. Reads only your chat apps, keeps everything on this phone, and never sends it anywhere.</string>
+    <string name="acc_title">Turn on Accessibility capture</string>
+    <string name="acc_body">To also keep the messages YOU send (so you can see what you unsent), turn on Ghost Log under Settings ▸ Accessibility. Without it, only messages you receive are kept.</string>
+    <string name="acc_grant">Open Accessibility settings</string>
 </resources>
